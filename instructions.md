@@ -27,6 +27,17 @@
 
 ---
 
+## Core path
+
+1. Select the cat and dog data.
+2. Normalize and reshape the images.
+3. Build the smallest working network.
+4. Train it and record the history.
+5. Evaluate it on unseen data.
+6. Export and reload the model.
+
+> **Work requirement:** The tips provide guidance and partial templates. They do not provide the complete solution. You must write, run, test, and explain your own code.
+
 ## Introduction
 
 Welcome to your first neural network lab! This lab is divided into two exciting parts:
@@ -76,11 +87,19 @@ You'll build a neural network to classify images as either a dog or a cat. We'll
 3. Import required libraries
 
 **Required packages:**
+<details>
+<summary>Show code for this step (bash)</summary>
+
 ```bash
 pip install tensorflow numpy matplotlib
 ```
 
+</details>
+
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 """
 Dog vs Cat Image Classifier
@@ -104,6 +123,8 @@ print("Keras version:", keras.__version__)
 print("GPU available:", tf.config.list_physical_devices('GPU'))
 ```
 
+</details>
+
 **Expected outcome:** You should see TensorFlow version information and whether a GPU is available.
 
 **Checkpoint:** Verify that TensorFlow is installed correctly and you can import all required libraries.
@@ -122,6 +143,9 @@ print("GPU available:", tf.config.list_physical_devices('GPU'))
 5. Visualize some sample images
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 # Load CIFAR-10 dataset
 print("Loading CIFAR-10 dataset...")
@@ -198,6 +222,8 @@ print("\nSaved sample images to 'sample_images.png'")
 plt.show()
 ```
 
+</details>
+
 **Expected outcome:** You should have approximately 10,000 training images and 2,000 test images, with roughly equal numbers of cats and dogs.
 
 **Checkpoint:** Verify that:
@@ -218,6 +244,9 @@ plt.show()
 3. Compile the model with optimizer and loss function
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 # Build the neural network
 print("\n" + "="*50)
@@ -249,6 +278,8 @@ total_params = model.count_params()
 print(f"\nTotal parameters: {total_params:,}")
 ```
 
+</details>
+
 **Explanation:**
 - **Dense layers:** Fully connected layers where each neuron connects to all neurons in the next layer
 - **ReLU activation:** Rectified Linear Unit - introduces non-linearity, helps model learn complex patterns
@@ -272,6 +303,9 @@ print(f"\nTotal parameters: {total_params:,}")
 3. Observe how loss and accuracy change
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 # Train the model
 print("\n" + "="*50)
@@ -296,6 +330,8 @@ history = model.fit(
 print("\n✓ Training complete!")
 ```
 
+</details>
+
 **Expected outcome:** You should see training progress with loss and accuracy improving over epochs.
 
 **Checkpoint:** Verify that training completes and you can see the final training and validation accuracy.
@@ -313,6 +349,9 @@ print("\n✓ Training complete!")
 4. Check model performance
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 # Evaluate the model
 print("\n" + "="*50)
@@ -388,6 +427,8 @@ print("Saved sample predictions to 'sample_predictions.png'")
 plt.show()
 ```
 
+</details>
+
 **Expected outcome:** You should achieve test accuracy around 60-75%. The visualizations show how the model learned and some example predictions.
 
 **Checkpoint:** Verify that:
@@ -407,6 +448,9 @@ plt.show()
 3. Verify the files are created
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 # Export model weights
 print("\n" + "="*50)
@@ -447,6 +491,8 @@ print(f"Match: {'✓' if abs(test_acc_loaded - test_accuracy) < 0.001 else '✗'
 
 print("\n✓ Model weights exported successfully!")
 ```
+
+</details>
 
 **Expected outcome:** You should have saved model files in the `saved_models` directory, and be able to load them back.
 
@@ -659,45 +705,10 @@ model.compile(
 
 ## Submission Guidelines
 
-### What to Submit
+Submit one `lab_proof.md` with the code or workflow export, one run or query with its input, the evidence it produced, the final output, and one failure or limitation you hit.
 
-**Part 1 (Dog/Cat Classifier):**
-- [ ] Your complete `dog_cat_classifier.py` file
-- [ ] Saved model weights (upload the `saved_models` folder or specific weight files)
-- [ ] Screenshots or output showing:
-  - Training progress
-  - Final test accuracy
-  - Training history plots
-  - Sample predictions
-- [ ] Documentation of your experiments:
-  - Which parameters did you try?
-  - What were the results?
-  - What did you learn?
-
-**Part 2 (Audio Classification):**
-- [ ] Your complete `audio_classification.py` file
-- [ ] Screenshots or output showing:
-  - Model predictions on sample audio
-  - Accuracy calculation
-- [ ] Your reflection document answering the questions about how models learn
-
-### How to Submit
-
-**Upload your work:**
-1. **For code files:** Upload your Python scripts
-2. **For model files:** Upload your saved model weights (can be large files)
-3. **For screenshots:** Upload PNG or JPG images
-4. **For reflections:** Upload text or PDF files
-
-**Important notes:**
-- Model weight files can be large (several MB). Make sure they upload successfully
-- Document your experimentation process
-- Include your reflections on how models learn
-- Show your thought process in code comments
-
-**Due date:** Check with your instructor for the specific due date.
-
----
+- Make `lab_proof.md` the entry point for the reviewer.
+- Keep supporting files next to it and link them from `lab_proof.md`.
 
 ## Troubleshooting
 
@@ -810,3 +821,38 @@ These concepts are fundamental to building more advanced AI systems and understa
 ---
 
 *Congratulations on building your first neural network! You've taken an important step in understanding how AI models learn to perceive and understand the world. Keep experimenting and exploring!*
+
+## Progressive tips and templates
+
+Use this section after you try the core path.
+
+### Tip 1: Confirm the data shape
+
+Print the image shape and label counts before you build the model.
+
+### Tip 2: Change one training setting at a time
+
+Record the number of epochs, batch size, and validation accuracy for each experiment.
+
+
+## Learning flow and CFU
+
+Use this workflow for the lab.
+
+1. Complete the core path before you start optional work.
+2. Work on one step at a time. Use a 20-minute work block.
+3. After each block, write one sentence: what changed, what you observed, or what you will check next.
+4. If you are stuck for 10 minutes, stop. Record the symptom, two possible causes, and the smallest next check.
+5. Use AI for explanation, review, or debugging. Keep the final code, evidence, and decisions in your own files.
+
+### CFU check
+
+Submit `lab_proof.md` with these five items:
+
+- The lab goal and the artifact that you changed.
+- One input or run and the evidence that it produced.
+- The final output.
+- One failure, limitation, or unanswered question.
+- One reusable rule for your next lab.
+
+Use short sentences. Name files, commands, inputs, and outputs. This check supports clear technical writing, focused task steps, and structured reflection.

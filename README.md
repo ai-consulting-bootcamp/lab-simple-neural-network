@@ -1,7 +1,5 @@
 # Build Simple Neural Network
 
-**Track:** Module 1 — ML & neural networks · **When:** Week 1, Day 4 · **Status:** Optional / Extra
-
 This repository contains everything you need for this lab.
 
 ## Files
