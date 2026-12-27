@@ -1,0 +1,7 @@
+sample_index,actual_intent,predicted_intent,confidence,correct
+0,pay_bill,pay_bill,97.92,True
+100,app_error,app_error,99.74,True
+200,address,address,99.68,True
+300,joint_account,joint_account,99.83,True
+400,card_issues,card_issues,99.22,True
+500,latest_transactions,app_error,30.63,False

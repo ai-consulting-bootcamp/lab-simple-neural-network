@@ -1,0 +1,10 @@
+
+# Local environments and editor settings
+.venv/
+.vscode/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*
+!.env.example
